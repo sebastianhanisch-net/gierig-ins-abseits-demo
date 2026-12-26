@@ -62,6 +62,19 @@ es Gewichte gäbe, mit denen er richtig handelte. Weiter unten: die Experimente 
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/gierig-ins-abseits-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+An einer Weiche geht es **links** oder **rechts**, unterwegs gibt es Punkte. Statt für jede Station eine eigene Zahl zu lernen, teilen sich Stationen eine Zahl, ein **Gewicht**. Erst wird die aktuelle Fahrweise bewertet, dann wählt man **gierig** den höher geschätzten Weg.
+
+Weil die gemeinsame Zahl zwei verschiedene Stationen mittelt, gewichtet nach Besuchen, kann der schlechtere Weg besser aussehen, egal wo man anfängt. Nichts läuft davon, und es gäbe Zahlen, mit denen man richtig wählte. Die Demo zeigt außerdem Pendeln, zwei Ruhepunkte und wie oft das bei Zufallsaufgaben passiert.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/gierig-ins-abseits-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert Gierig ins Abseits", expanded=True):
     st.markdown(
         """
@@ -261,6 +274,24 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/gierig-ins-abseits-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind eine kleine Welt mit Zuständen, die Belohnungen auf den Wegen, eine Aufteilung der Zustände in Gruppen und eine Politik. Gesucht sind Gewichte, die die wahren Werte möglichst gut treffen, und die Politik, die daraus gierig folgt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $\pi$ | Politik: die Wahl in A, links oder rechts |
+| $\rho$ | Wahrscheinlichkeit, rechts zu gehen |
+| $d_\pi(s)$ | erwartete Besuche des Zustands $s$ je Episode |
+| $V(s)$ | wahrer Wert des Zustands |
+| $\phi(s)$, $w$ | Merkmale (Gruppe) und Gewichte |
+| $a$, $c$ | Belohnungen auf B→D (links) und C→E (rechts) |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/gierig-ins-abseits-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben: die fünf Zustände, die Belohnungen, die Gruppen und eine Politik. Gesucht: Gewichte $w$, die die wahren Werte so gut wie
